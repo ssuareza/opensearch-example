@@ -1,0 +1,36 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opensearch-example
+  labels:
+    app: opensearch-example
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: opensearch-example
+  template:
+    metadata:
+      labels:
+        app: opensearch-example
+    spec:
+      containers:
+        - name: opensearch-example
+          image: ssuareza/argocd-example:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ENVIRONMENT
+              value: opensearch
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensearch-example
+spec:
+  selector:
+    app: opensearch-example
+  ports:
+    - port: 8080
+      targetPort: 8080

@@ -1,0 +1,3 @@
+extraEnvs:
+  - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
+    value: Ye8cihaewei3boafe7
